@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /_build/
+Disallow: /preview/
+Disallow: /thank-you/
 
 Sitemap: https://bluebonnetconstructiongroup.com/sitemap.xml
