@@ -251,7 +251,7 @@ p:last-child{margin-bottom:0}
 @media (max-width:1000px){.xp{grid-template-columns:1fr}.xp__tabs{flex-direction:row;overflow-x:auto;border:0;gap:8px;padding-bottom:6px;scrollbar-width:thin}.xp__tab{white-space:nowrap;border:1.5px solid var(--rule);border-radius:999px;padding:10px 16px;font-size:1rem}.xp__tab small{display:none}.xp__tab[aria-selected=true]{padding-left:16px;box-shadow:none;background:var(--ink);color:#fff;border-color:var(--ink)}.xp__panel{grid-template-columns:1fr}}
 
 /* ---------- process (sticky drawing) ---------- */
-.proc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
+.proc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
 .proc__art{position:sticky;top:calc(var(--hdr) + 32px);align-self:start}
 .proc__frame{border:1px solid var(--rule-dark);border-radius:12px;padding:clamp(12px,2vw,24px);background:rgba(11,33,80,.5)}
 .proc__steps{list-style:none;margin:0;padding:0;counter-reset:s}
@@ -326,7 +326,7 @@ p:last-child{margin-bottom:0}
 .picker a{padding:12px 16px;border:1.5px solid var(--rule-dark);border-radius:999px;color:#fff;text-decoration:none;font:700 .95rem/1 var(--font-d);transition:border-color .2s,background .2s}
 .picker a:hover{border-color:var(--mark);background:rgba(255,138,76,.1)}
 .contact-lines{display:grid;gap:12px}
-.contact-lines a,.contact-lines div{display:flex;gap:14px;align-items:center;padding:18px 20px;border:1px solid var(--rule-dark);border-radius:10px;text-decoration:none;color:#fff}
+.contact-lines > a,.contact-lines > div{display:flex;gap:14px;align-items:center;padding:18px 20px;border:1px solid var(--rule-dark);border-radius:10px;text-decoration:none;color:#fff}
 .contact-lines b{display:block;font:800 1.3rem/1.2 var(--font-d)}
 .contact-lines span{color:var(--mist);font-size:.92rem}
 @media (max-width:900px){.est{grid-template-columns:1fr}}
@@ -473,3 +473,11 @@ textarea.inp{min-height:130px;resize:vertical}
 h1 > .d-l,h1 > .d-xl{display:block}
 .hero__art .art{overflow:hidden}
 .hero__art{min-height:360px}
+.art:not(.art--hero):not(.art--map):not(.art--process) text{font-size:20px}
+.art:not(.art--hero):not(.art--map):not(.art--process) .note{font-size:17px}
+.art:not(.art--hero):not(.art--map):not(.art--process) .note.small{font-size:15px}
+.art--process text{font-size:17px}
+.hero__fade{height:12%}
+.art--map{overflow:hidden}
+.contact-lines > a > div,.contact-lines > div > div{display:block}
+.art--process .plan text{font-size:19px}
