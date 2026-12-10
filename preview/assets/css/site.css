@@ -481,3 +481,4 @@ h1 > .d-l,h1 > .d-xl{display:block}
 .art--map{overflow:hidden}
 .contact-lines > a > div,.contact-lines > div > div{display:block}
 .art--process .plan text{font-size:19px}
+@media (max-width:640px){.art--map .city text{font-size:22px}.art--map .ring-t,.art--map .hwy-t{font-size:18px}.art--map .note{font-size:20px}.art--process text{font-size:24px}}
