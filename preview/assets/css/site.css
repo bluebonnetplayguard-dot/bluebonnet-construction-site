@@ -470,3 +470,5 @@ textarea.inp{min-height:130px;resize:vertical}
 .on-light-trust{color:var(--ink);margin-top:20px}
 .on-light-trust .ic{color:var(--cta)}
 h1 > .d-l,h1 > .d-xl{display:block}
+.hero__art .art{overflow:hidden}
+.hero__art{min-height:360px}
