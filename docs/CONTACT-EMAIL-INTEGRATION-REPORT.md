@@ -28,6 +28,7 @@ The owner's personal forwarding number does not appear anywhere in this reposito
   - The call links are visible on each page.
   - The browser reported no errors.
 - Before deploying, the live site still showed the Quo number (checked 2026-12-12).
+- After deploying (commit 2bb4efb), an independent fetch of the live contact page showed "Call or text (346) 291-7280". Some edge servers may serve the old page for about 10 more minutes.
 
 ## 3. Domains checked
 
