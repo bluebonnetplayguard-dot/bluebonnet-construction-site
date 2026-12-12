@@ -47,14 +47,14 @@ ORG = {
   "@context": "https://schema.org", "@type": "GeneralContractor", "@id": S["url"] + "/#business",
   "name": S["name"], "legalName": S["legal"], "url": S["url"] + "/",
   "logo": S["url"] + "/assets/img/logo-bcg-navy.png", "image": S["url"] + "/assets/img/og.jpg",
-  "telephone": "+1-346-236-0480", "email": S["email"], "slogan": S["tagline"],
+  "telephone": "+1-346-291-7280", "email": S["email"], "slogan": S["tagline"],
   "address": {"@type": "PostalAddress", "streetAddress": S["street"], "addressLocality": S["city"], "addressRegion": S["region"], "postalCode": S["zip"], "addressCountry": "US"},
   "geo": {"@type": "GeoCoordinates", "latitude": S["lat"], "longitude": S["lon"]},
   "areaServed": [{"@type": "City", "name": f"{a[1]}, {a[2]}"} for a in AREAS],
   "founder": {"@type": "Person", "name": S["owner"]},
   "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Construction services", "itemListElement": [
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": f'{S["url"]}/services/{s["slug"]}/'}} for s in SERVICES]},
-  "sameAs": ["https://bluebonnetplayguard.com"],
+  "sameAs": ["https://playguardpros.com"],
 }
 def ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, separators=(",", ":")) + "</script>"
 def crumbs_ld(items):
@@ -134,7 +134,6 @@ def footer(path, pre=None):
  <div><h2>Company</h2><ul><li><a href="{p}projects/">Projects</a></li><li><a href="{p}service-areas/">Service areas</a></li><li><a href="{p}planning/">Plan your project</a></li><li><a href="{p}financing/">Financing</a></li><li><a href="{p}about/">About</a></li><li><a href="{p}playgrounds/">Playground services</a></li><li><a href="{p}contact/">Contact</a></li></ul></div>
  <div><h2>Contact</h2><address>
   <a class="ftr-big" href="tel:{S["tel"]}">{S["phone"]}</a>
-  <span>Office <a href="tel:{S["office_tel"]}">{S["office"]}</a></span>
   <a href="mailto:{S["email"]}" style="overflow-wrap:anywhere">{S["email"]}</a>
   <span>{S["street"]}<br>{S["city"]}, {S["region"]} {S["zip"]}</span>
  </address></div>
@@ -206,7 +205,7 @@ def home():
     def lis(ss): return "".join(f'<li><a href="{p}services/{s["slug"]}/">{E(s["name"])}</a></li>' for s in ss)
     spec = "".join(f'<div><dt>{E(t[0].rstrip("*"))}</dt><dd>{E(t[1])}</dd></div>' for t in TRUST) + '<div><dt>Payment terms</dt><dd>50% to schedule the work, 50% when it is complete, all in a written, itemized proposal.</dd></div>'
     body = f'''{head(path, "Drainage, Site Work & Concrete Contractor in Tomball, TX | Bluebonnet Construction Group",
-       "French drains, land clearing, house pads, concrete, bollards and commercial property work in Tomball and Greater Houston. Owner-operated, insured crews, 24/7 response. Call 346-236-0480.",
+       "French drains, land clearing, house pads, concrete, bollards and commercial property work in Tomball and Greater Houston. Owner-operated, insured crews, 24/7 response. Call (346) 291-7280.",
        (faq_ld(FAQ),))}
 {header(path, True)}
 <main id="main" tabindex="-1">
@@ -348,7 +347,7 @@ def services_index():
     items = [("Home", "/"), ("Services", "/services/")]
     rows = "".join(f'<a class="svc-row" href="{p}services/{s["slug"]}/"><div>{art.SERVICE_ART[s["art"]]()}</div><div><h2>{E(s["name"])}</h2><p>{E(s["lead"])}</p></div><span class="go">{ic("arrow")}</span></a>' for s in SERVICES)
     body = f'''{head(path, "Construction Services in Tomball & Greater Houston | Bluebonnet Construction Group",
-       "Drainage, site work and excavation, concrete, bollards, commercial property maintenance, remodels and rollouts, and holiday lighting across Greater Houston. Call 346-236-0480.", (crumbs_ld(items),))}
+       "Drainage, site work and excavation, concrete, bollards, commercial property maintenance, remodels and rollouts, and holiday lighting across Greater Houston. Call (346) 291-7280.", (crumbs_ld(items),))}
 {header(path, True, "services")}
 <main id="main" tabindex="-1">
 <section class="phead grid-bg--fine"><div class="wrap">{crumbs(path, items)}<h1><span class="kicker">Services</span><span class="d-l">What we build, repair and install</span></h1><p class="lead">For homeowners, landowners and commercial properties across Greater Houston, Southeast Texas and Southwest Louisiana.</p></div></section>
@@ -490,7 +489,7 @@ def about():
  <div class="prose"><h2 style="margin-top:0">One owner on every job</h2><p>Founded and led by {S["owner"]}, Bluebonnet takes on drainage and civil work, site work and excavation, concrete, bollard installation, commercial property maintenance, remodels and rollouts, and holiday lighting.</p><p>From the first site visit to the final cleanup, Brennan stays hands-on with every project and holds the work to the standard he'd expect on his own property.</p>
  <h2>What the shield stands for</h2><p><b>Safety</b> means insured crews and a site that's controlled while we work. <b>Quality</b> means doing the part underground right, because that's the part nobody sees later. <b>Trust</b> means written proposals with clear terms and a job site we leave clean.</p></div>
  <div><dl class="spec">{"".join(f'<div><dt>{E(t[0].rstrip("*"))}</dt><dd>{E(t[1])}</dd></div>' for t in TRUST)}<div><dt>Based in</dt><dd>{S["street"]}, {S["city"]}, {S["region"]} {S["zip"]}</dd></div></dl>
- <div class="panel mt-l"><img class="pg-logo" src="{p}assets/img/logo-pg-navy.png" alt="Bluebonnet PlayGuard LLC" width="161" height="153" loading="lazy"><h2 class="h3" style="margin:1rem 0 .6rem">Playground services</h2><p class="muted">Our sister company, <a href="https://bluebonnetplayguard.com">Bluebonnet PlayGuard LLC</a>, provides playground safety inspections led by a Certified Playground Safety Inspector (CPSI), impact testing, and playground installation and repair.</p></div></div>
+ <div class="panel mt-l"><img class="pg-logo" src="{p}assets/img/logo-pg-navy.png" alt="Bluebonnet PlayGuard LLC" width="161" height="153" loading="lazy"><h2 class="h3" style="margin:1rem 0 .6rem">Playground services</h2><p class="muted">Our sister company, <a href="https://playguardpros.com">Bluebonnet PlayGuard LLC</a>, provides playground safety inspections led by a Certified Playground Safety Inspector (CPSI), impact testing, and playground installation and repair.</p></div></div>
 </div></section>
 {cta_band(path)}
 </main>
@@ -504,7 +503,7 @@ def playgrounds():
 {header(path, True)}
 <main id="main" tabindex="-1">
 <section class="phead grid-bg--fine"><div class="wrap narrow">{crumbs(path, items)}<img class="pg-logo" src="{p}assets/img/logo-pg-navy.png" alt="Bluebonnet PlayGuard LLC" width="161" height="153" style="margin-bottom:24px"><h1 class="d-l">Playground services</h1><p class="lead">Playground inspections, impact (HIC) testing, installation and repair are provided by our sister company, Bluebonnet PlayGuard LLC, led by a Certified Playground Safety Inspector (CPSI).</p>
-<div class="actions"><a class="btn btn--cta btn--lg" href="https://bluebonnetplayguard.com">Visit Bluebonnet PlayGuard {ic("arrow")}</a><a class="btn btn--line btn--lg" href="tel:{S["tel"]}">{ic("phone")} {S["phone"]}</a></div></div></section>
+<div class="actions"><a class="btn btn--cta btn--lg" href="https://playguardpros.com">Visit Bluebonnet PlayGuard {ic("arrow")}</a><a class="btn btn--line btn--lg" href="tel:{S["tel"]}">{ic("phone")} {S["phone"]}</a></div></div></section>
 </main>
 {footer(path)}'''
     write(path, body)
@@ -529,7 +528,7 @@ def contact():
     tiles += '<label class="tile"><input type="radio" name="service" value="other" required><span>Something else<small>Not sure what it\'s called? Pick this.</small></span></label>'
     def radios(name, opts, checked=None):
         return "".join(f'<label class="tile"><input type="radio" name="{name}" value="{E(o)}"{" checked" if o == checked else ""}><span>{E(o)}</span></label>' for o in opts)
-    body = f'''{head(path, "Request an Estimate | Bluebonnet Construction Group", "Request an estimate for drainage, site work, concrete, bollards or commercial work in Greater Houston. Call or text 346-236-0480 or send the form.", (crumbs_ld(items),))}
+    body = f'''{head(path, "Request an Estimate | Bluebonnet Construction Group", "Request an estimate for drainage, site work, concrete, bollards or commercial work in Greater Houston. Call or text (346) 291-7280 or send the form.", (crumbs_ld(items),))}
 {header(path, False)}
 <main id="main" tabindex="-1">
 <section class="sheet sheet--tight"><div class="wrap">
@@ -562,7 +561,6 @@ def contact():
    <div class="contact-lines">
     <a href="tel:{S["tel"]}">{ic("phone")}<div><b>{S["phone"]}</b><span>Call. 24/7 for urgent problems.</span></div></a>
     <a href="sms:{S["tel"]}">{ic("msg")}<div><b>Text photos</b><span>Send pictures to {S["phone"]}.</span></div></a>
-    <a href="tel:{S["office_tel"]}">{ic("phone")}<div><b>{S["office"]}</b><span>Office line</span></div></a>
     <a href="mailto:{S["email"]}">{ic("mail")}<div><b style="font-size:1rem;overflow-wrap:anywhere">{S["email"]}</b><span>Email</span></div></a>
     <div>{ic("pin")}<div><b style="font-size:1rem">{S["street"]}</b><span>{S["city"]}, {S["region"]} {S["zip"]}</span></div></div>
    </div></div>
