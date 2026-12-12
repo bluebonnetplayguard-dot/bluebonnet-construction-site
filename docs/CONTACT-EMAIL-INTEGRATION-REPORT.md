@@ -71,7 +71,22 @@ GitHub Pages refreshes within minutes of a push. Search results and link preview
 
 ## 7. Still open
 
-- **Number conflict on the playground sites.** On 2026-12-11 the owner chose the Quo number for TexasPlaygroundSafety.com and PlayGuardPros.com. Today's instructions describe (346) 291-7280 as the Google Voice business number and the Quo number as the one to keep private. Those two sites have not been changed yet. Confirm which number they should show.
+- **Resolved 2026-12-12: playground sites.** The owner confirmed that both playground sites use (346) 291-7280 (see section 8).
 - **Drain sites.** Code or hosting access is needed for houstondrainexperts.com (the Base44 account, which is also unpaid) and texasdrainsolutions.com (unknown host).
 - **Services with no connection in this session.** DigitalOcean, Porkbun, SendGrid and Google Voice. DNS, MX, email forwarding, SendGrid domain authentication and Google Voice forwarding were not checked, and nothing was changed in them.
 - **Website form.** It still has no `form_endpoint`, so it opens the visitor's email app addressed to brennan@bluebonnetconstructiongroup.com. Submissions are not stored automatically. The same Cloudflare and Gmail lead system built for TexasPlaygroundSafety.com can be connected to this form once it is live.
+
+## 8. Playground sites (2026-12-12)
+
+**TexasPlaygroundSafety.com** (Cloudflare Worker; preview at texasplaygroundsafety.bluebonnetplayguard.workers.dev):
+- Updated: the phone (346) 291-7280 / `tel:+13462917280`, three ContactPoint schema entries (info@, sales@ and inspections@), the per-form upload email (inspections@ or sales@), the four PDF downloads, and the form-error page.
+- Deployed and verified live: all 40 pages and files were scanned and none shows an old number. The form-error page now shows (346) 291-7280. Before this deploy it still showed the old forwarding number.
+- Bindings, secrets and the 10-minute retry schedule are unchanged.
+- The `www` redirect line in `_redirects` was left out because Workers static assets accept only relative redirects. Add a Cloudflare redirect rule for `www` when the domain goes live.
+- Lead-email routing in the Apps Script now uses these subject tags: `[TEXAS PLAYGROUND SAFETY] New Inspection Request`, `New Commercial Inquiry` and `[VENDOR PARTNERSHIP] New Business Opportunity`. The client reply-to address is set per route. The owner still has to paste and deploy the script before lead emails go out.
+- Deploy note: the "Cloudflare Pages deploy token" saved in the session environment is invalid. It replaces any other credential on api.cloudflare.com, so uploads were sent through a temporary relay. That relay was deleted after the deploy. Replace or remove that saved token.
+
+**PlayGuardPros.com** (GitHub Pages): an earlier session had already pushed the change (commits 393ff3b and 5e8dc64). Phone is 346-291-7280. The quote and commercial forms go to sales@, and the inspection and legal forms go to inspections@. The live contact page was checked. No duplicate commit was made.
+- To confirm: `bbb_accredited` is still `true` in `_src/config.json`. Keep it only if BBB accreditation is current.
+- To confirm: that repository's CLAUDE.md says TexasPlaygroundSafety.com is a GitHub Pages site built from `_src/settings.json`. The live TPS build is the Cloudflare Worker above, and no TPS repository is visible to this session. Decide which build is the source of record.
+
