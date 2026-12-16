@@ -200,7 +200,7 @@ def home():
   <div><h3 class="h3">{E(s["name"])}</h3><p class="muted">{E(s["lead"])}</p><ul>{lis}</ul><a class="tlink" href="{p}services/{s["slug"]}/">See how we do {E(s["short"].lower())} {ic("arrow")}</a></div>
  </div>'''
     steps = "".join(f'<li class="proc__step"><span class="n">{i+1}</span><h3 class="h3">{E(t)}</h3><p>{E(b)}</p></li>' for i, (t, b) in enumerate(PROCESS))
-    res = [s for s in SERVICES if s["group"] in ("Both",)]
+    res = [s for s in SERVICES if s["group"] in ("Both", "Residential")]
     com = [s for s in SERVICES if s["group"] in ("Both", "Commercial")]
     def lis(ss): return "".join(f'<li><a href="{p}services/{s["slug"]}/">{E(s["name"])}</a></li>' for s in ss)
     spec = "".join(f'<div><dt>{E(t[0].rstrip("*"))}</dt><dd>{E(t[1])}</dd></div>' for t in TRUST) + '<div><dt>Payment terms</dt><dd>50% to schedule the work, 50% when it is complete, all in a written, itemized proposal.</dd></div>'

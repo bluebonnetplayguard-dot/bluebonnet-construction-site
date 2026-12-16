@@ -310,8 +310,50 @@ def lighting():
     return wrap(inner, "0 0 960 500", "art--lights", "Holiday lighting illustration",
                 "A house roofline lined with evenly spaced lights, a lit tree in front, and a ladder against the eave.", p)
 
+def renovation():
+    p = "rn"
+    inner = f"""
+{P("M60 60 H560 V440 H60 Z M72 72 H548 V428 H72 Z", 0)}
+{P("M330 72 V210 M330 300 V428", 1)}
+{P("M330 210 a90 90 0 0 1 90 90 M330 210 h90", 2, "d thin")}
+{P("M150 60 h120 M150 66 h120", 1, "d thin")}
+{P("M72 428 H330", 3, "d accent")}
+{P("M548 120 c22 0 22 30 0 30 c22 0 22 30 0 30 c22 0 22 30 0 30 c22 0 22 30 0 30 M548 120 c-22 0 -22 30 0 30 c-22 0 -22 30 0 30 c-22 0 -22 30 0 30 c-22 0 -22 30 0 30", 4, "d accent")}
+{P("M60 34 H560 M60 26 v16 M560 26 v16", 5, "d dim")}
+<text class="f note small" style="--i:5" x="310" y="20" text-anchor="middle">Every room measured before pricing</text>
+{label(200, 428, 200, 452, "New drywall, taped and textured", 6, "middle")}
+{label(566, 165, 640, 140, "Wall opened, patched and matched", 6)}
+{label(420, 300, 640, 290, "Doors rehung, trim replaced", 7, "start", minor=True)}
+{label(548, 380, 640, 380, "Primed and painted, two coats", 7, "start", minor=True)}
+<text class="f note small" style="--i:8" x="640" y="470">Room plan. Illustration, not to scale.</text>
+"""
+    return wrap(inner, "0 0 960 500", "", "Home renovation floor plan illustration",
+                "A floor plan of two rooms with a new drywall wall marked in orange, a patched wall section clouded for repair, a door swing and notes for trim and paint.", p)
+
+def painting():
+    p = "pt"
+    patches = "".join(P(f"M{x-14} {y} a14 10 0 1 0 28 0 a14 10 0 1 0 -28 0", 3, "d accent") for x, y in [(430, 150), (500, 250), (450, 330)])
+    inner = f"""
+{P("M60 60 H580 V420 H60 Z", 0)}
+<path class="f padfill" style="--i:2" d="M60 60 H330 V376 H60 Z" fill="url(#{p}-fill)"/>
+{P("M330 60 V420", 2, "d dash")}
+{patches}
+{P("M60 380 H580 M60 420 H580", 1, "d thin")}
+{P("M60 376 H580", 4, "d accent")}
+{P("M318 150 h24 v110 h-24 z", 5)}
+{P("M342 205 h26 v60 L470 470", 5, "d thin")}
+{label(430, 150, 640, 110, "Holes and dings patched and sanded", 6)}
+{label(580, 230, 640, 210, "Repairs primed, then two finish coats", 6)}
+{label(500, 376, 640, 300, "Edges taped, floors covered", 7, "start", minor=True)}
+{label(560, 400, 640, 380, "Baseboard and trim painted", 7, "start", minor=True)}
+<text class="f note small" style="--i:8" x="640" y="460">Wall elevation. Illustration, not to scale.</text>
+"""
+    return wrap(inner, "0 0 960 500", "", "Interior painting illustration",
+                "A wall elevation half rolled with fresh paint, patched spots on the unpainted half, a roller on a pole, taped edges and painted baseboard.", p)
+
 SERVICE_ART = {"drainage": drainage, "sitework": sitework, "concrete": concrete, "bollard": bollard,
-               "maintenance": maintenance, "rollout": rollout, "lighting": lighting}
+               "maintenance": maintenance, "rollout": rollout, "lighting": lighting,
+               "renovation": renovation, "painting": painting}
 
 # ----------------------------------------------------------- before/after
 def yard(after: bool):
