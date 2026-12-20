@@ -1,5 +1,7 @@
 """Social share image (1200x630): blueprint grid, section line work, logo, headline."""
 import os
+import sys; sys.path.insert(0, os.path.dirname(__file__))
+from content import PHONE
 from PIL import Image, ImageDraw, ImageFont
 R = os.path.join(os.path.dirname(__file__), "..")
 W, H = 1200, 630
@@ -23,7 +25,7 @@ im.paste(logo, (W - 60 - logo.width, 50), logo)
 d.text((60, 62), "Drainage, site work and concrete in Tomball, TX", font=mid, fill=mark)
 d.text((60, 110), "Built right below", font=big, fill=(255, 255, 255))
 d.text((60, 192), "the surface.", font=big, fill=(255, 255, 255))
-d.text((60, 282), "Bluebonnet Construction Group   |   (346) 291-7280", font=sm, fill=(185, 198, 218))
+d.text((60, 282), "Bluebonnet Construction Group   |   " + PHONE, font=sm, fill=(185, 198, 218))
 d.text((60, 580), "bluebonnetconstructiongroup.com", font=sm, fill=(185, 198, 218))
 im.save(os.path.join(R, "assets/img/og.jpg"), quality=86, optimize=True, progressive=True)
 print("og.jpg written")

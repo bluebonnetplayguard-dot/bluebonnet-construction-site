@@ -8,6 +8,11 @@ import json, os, sys, html, math, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import art
 from content import SITE, TRUST, SERVICES, PROCESS, FAQ, AREAS, PROJECTS
+from content import BUSINESS_CONTACT, SMS_GREETING
+from urllib.parse import quote as _q
+# Text link with a prefilled message; '?&body=' works on iPhone and Android ('&amp;' because it sits in HTML).
+SMS = SITE["text"] + "?&amp;body=" + _q(SMS_GREETING)
+
 
 ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 STAGING = len(sys.argv) > 2 and sys.argv[2] == "--staging"
@@ -47,7 +52,7 @@ ORG = {
   "@context": "https://schema.org", "@type": "GeneralContractor", "@id": S["url"] + "/#business",
   "name": S["name"], "legalName": S["legal"], "url": S["url"] + "/",
   "logo": S["url"] + "/assets/img/logo-bcg-navy.png", "image": S["url"] + "/assets/img/og.jpg",
-  "telephone": "+1-346-291-7280", "email": S["email"], "slogan": S["tagline"],
+  "telephone": S["tel"], "email": S["email"], "slogan": S["tagline"],
   "address": {"@type": "PostalAddress", "streetAddress": S["street"], "addressLocality": S["city"], "addressRegion": S["region"], "postalCode": S["zip"], "addressCountry": "US"},
   "geo": {"@type": "GeoCoordinates", "latitude": S["lat"], "longitude": S["lon"]},
   "areaServed": [{"@type": "City", "name": f"{a[1]}, {a[2]}"} for a in AREAS],
@@ -110,7 +115,8 @@ def header(path, over=True, current="", pre=None):
   <a href="{p}about/"{cur("about")}>About</a>
  </nav>
  <div class="hdr__cta">
-  <a class="hdr__phone" href="tel:{S["tel"]}" aria-label="Call {S["phone"]}">{ic("phone")}<span>{S["phone"]}</span></a>
+  <a class="hdr__phone hdr__text" href="{SMS}" aria-label="Text {S["phone"]}">{ic("msg")}<span>Text</span></a>
+  <a class="hdr__phone" href="{S["call"]}" aria-label="Call {S["phone"]}">{ic("phone")}<span>{S["phone"]}</span></a>
   <a class="btn btn--cta" href="{p}contact/">Request an estimate</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer"><svg class="ic ic-m" viewBox="0 0 24 24" aria-hidden="true">{ICON["menu"]}</svg><svg class="ic ic-x" viewBox="0 0 24 24" aria-hidden="true">{ICON["x"]}</svg><span class="sr">Menu</span></button>
  </div>
@@ -120,7 +126,8 @@ def header(path, over=True, current="", pre=None):
  <a href="{p}projects/">Projects {ic("arrow")}</a><a href="{p}service-areas/">Service areas {ic("arrow")}</a><a href="{p}planning/">Plan your project {ic("arrow")}</a>
  <a href="{p}financing/">Financing {ic("arrow")}</a><a href="{p}about/">About {ic("arrow")}</a><a href="{p}contact/">Contact {ic("arrow")}</a>
  <a class="btn btn--cta btn--lg btn--block" href="{p}contact/">Request an estimate</a>
- <a class="btn btn--line btn--lg btn--block" href="tel:{S["tel"]}">{ic("phone")} Call {S["phone"]}</a>
+ <a class="btn btn--cta btn--lg btn--block" href="{SMS}">{ic("msg")} Text {S["phone"]}</a>
+ <a class="btn btn--line btn--lg btn--block" href="{S["call"]}">{ic("phone")} Call {S["phone"]}</a>
 </div></nav>
 '''
 
@@ -133,7 +140,7 @@ def footer(path, pre=None):
  <div><h2>Services</h2><ul>{svc}</ul></div>
  <div><h2>Company</h2><ul><li><a href="{p}projects/">Projects</a></li><li><a href="{p}service-areas/">Service areas</a></li><li><a href="{p}planning/">Plan your project</a></li><li><a href="{p}financing/">Financing</a></li><li><a href="{p}about/">About</a></li><li><a href="{p}playgrounds/">Playground services</a></li><li><a href="{p}contact/">Contact</a></li></ul></div>
  <div><h2>Contact</h2><address>
-  <a class="ftr-big" href="tel:{S["tel"]}">{S["phone"]}</a>
+  <a class="ftr-big" href="{S["call"]}">{S["phone"]}</a>
   <a href="mailto:{S["email"]}" style="overflow-wrap:anywhere">{S["email"]}</a>
   <span>{S["street"]}<br>{S["city"]}, {S["region"]} {S["zip"]}</span>
  </address></div>
@@ -141,8 +148,8 @@ def footer(path, pre=None):
 <div class="ftr__legal"><span>© {S["year"]} {S["legal"]}. *Financing is provided by a third-party lender and is subject to credit approval.</span><span><a href="{p}privacy/">Privacy</a> &nbsp;|&nbsp; <a href="{p}accessibility/">Accessibility</a></span></div>
 </div></footer>
 <nav class="actionbar" aria-label="Quick contact">
- <a href="tel:{S["tel"]}">{ic("phone")}Call</a>
- <a href="sms:{S["tel"]}">{ic("msg")}Text photos</a>
+ <a href="{SMS}">{ic("msg")}Text us</a>
+ <a href="{S["call"]}">{ic("phone")}Call</a>
  <a class="cta" href="{p}contact/">Request an estimate</a>
 </nav>
 <script src="{p}assets/js/site.js?v={VER}" defer></script>
@@ -162,8 +169,8 @@ def cta_band(path, h="Tell us what you're working on", lead="Send a few details 
  <div><h2 id="est-h" class="d-l">{E(h)}</h2><p class="lead muted" style="margin-top:1.2rem">{E(lead)}</p>
   <p class="muted" style="margin:1.6rem 0 0">Start with what you need:</p><div class="picker">{chips}</div></div>
  <div class="contact-lines">
-  <a href="tel:{S["tel"]}">{ic("phone")}<div><b>{S["phone"]}</b><span>Call. 24/7 for urgent site problems.</span></div></a>
-  <a href="sms:{S["tel"]}">{ic("msg")}<div><b>Text photos</b><span>Send pictures of the problem to {S["phone"]}.</span></div></a>
+  <a href="{SMS}">{ic("msg")}<div><b>Text photos</b><span>Send pictures of the problem to {S["phone"]}.</span></div></a>
+  <a href="{S["call"]}">{ic("phone")}<div><b>{S["phone"]}</b><span>Call. 24/7 for urgent site problems.</span></div></a>
   <a href="{p}contact/">{ic("doc")}<div><b>Request an estimate online</b><span>Three short steps.</span></div></a>
  </div>
 </div></section>'''
@@ -205,7 +212,7 @@ def home():
     def lis(ss): return "".join(f'<li><a href="{p}services/{s["slug"]}/">{E(s["name"])}</a></li>' for s in ss)
     spec = "".join(f'<div><dt>{E(t[0].rstrip("*"))}</dt><dd>{E(t[1])}</dd></div>' for t in TRUST) + '<div><dt>Payment terms</dt><dd>50% to schedule the work, 50% when it is complete, all in a written, itemized proposal.</dd></div>'
     body = f'''{head(path, "Drainage, Site Work & Concrete Contractor in Tomball, TX | Bluebonnet Construction Group",
-       "French drains, land clearing, house pads, concrete, bollards and commercial property work in Tomball and Greater Houston. Owner-operated, insured crews, 24/7 response. Call (346) 291-7280.",
+       "French drains, land clearing, house pads, concrete, bollards and commercial property work in Tomball and Greater Houston. Owner-operated, insured crews, 24/7 response. Call " + S["phone"] + ".",
        (faq_ld(FAQ),))}
 {header(path, True)}
 <main id="main" tabindex="-1">
@@ -214,7 +221,7 @@ def home():
   <h1 id="h1"><span class="kicker">Drainage, site work and concrete in Tomball, TX</span><span class="d-xl">Built right below the surface.</span></h1>
   <div class="hero__side">
    <p class="lead">The work that matters most ends up underground: the pad, the pipe, the grade. We build it so the slab stays put, the yard drains and the lot is ready for what comes next.</p>
-   <div class="actions"><a class="btn btn--cta btn--lg" href="{p}contact/">Request an estimate {ic("arrow")}</a><a class="btn btn--line btn--lg" href="tel:{S["tel"]}">{ic("phone")} {S["phone"]}</a></div>
+   <div class="actions"><a class="btn btn--cta btn--lg" href="{p}contact/">Request an estimate {ic("arrow")}</a><a class="btn btn--line btn--lg" href="{S["call"]}">{ic("phone")} {S["phone"]}</a></div>
    {trust_list()}
   </div>
  </div>
@@ -310,7 +317,7 @@ def service_page(s):
 <main id="main" tabindex="-1">
 <section class="phead phead--art grid-bg--fine"><div class="wrap svc-hero">
  <div style="padding-bottom:clamp(40px,6vw,80px)">{crumbs(path, items)}<h1><span class="kicker">{E(s["name"])}</span><span class="d-l">{E(s["h1"])}</span></h1><p class="lead">{E(s["lead"])}</p>
-  <div class="actions"><a class="btn btn--cta btn--lg" href="{p}contact/?service={s["slug"]}">Request an estimate {ic("arrow")}</a><a class="btn btn--line btn--lg" href="tel:{S["tel"]}">{ic("phone")} {S["phone"]}</a></div></div>
+  <div class="actions"><a class="btn btn--cta btn--lg" href="{p}contact/?service={s["slug"]}">Request an estimate {ic("arrow")}</a><a class="btn btn--line btn--lg" href="{S["call"]}">{ic("phone")} {S["phone"]}</a></div></div>
  <div class="svc-hero__art art-dark">{art.SERVICE_ART[s["art"]]()}</div>
 </div></section>
 
@@ -347,7 +354,7 @@ def services_index():
     items = [("Home", "/"), ("Services", "/services/")]
     rows = "".join(f'<a class="svc-row" href="{p}services/{s["slug"]}/"><div>{art.SERVICE_ART[s["art"]]()}</div><div><h2>{E(s["name"])}</h2><p>{E(s["lead"])}</p></div><span class="go">{ic("arrow")}</span></a>' for s in SERVICES)
     body = f'''{head(path, "Construction Services in Tomball & Greater Houston | Bluebonnet Construction Group",
-       "Drainage, site work and excavation, concrete, bollards, commercial property maintenance, remodels and rollouts, and holiday lighting across Greater Houston. Call (346) 291-7280.", (crumbs_ld(items),))}
+       "Drainage, site work and excavation, concrete, bollards, commercial property maintenance, remodels and rollouts, and holiday lighting across Greater Houston. Call " + S["phone"] + ".", (crumbs_ld(items),))}
 {header(path, True, "services")}
 <main id="main" tabindex="-1">
 <section class="phead grid-bg--fine"><div class="wrap">{crumbs(path, items)}<h1><span class="kicker">Services</span><span class="d-l">What we build, repair and install</span></h1><p class="lead">For homeowners, landowners and commercial properties across Greater Houston, Southeast Texas and Southwest Louisiana.</p></div></section>
@@ -366,7 +373,7 @@ def projects():
         grid = '<div class="cap-grid">' + "".join(
             f'<figure class="cap"><img src="{p}{x["photo"]}" alt="{E(x["title"])} in {E(x["place"])}" loading="lazy"><div><h3>{E(x["title"])}</h3><p>{E(x["place"])}. {E(x["summary"])}</p></div></figure>' for x in shown) + "</div>"
     else:
-        grid = f'''<div class="empty"><h2 class="h3">Field photos are on the way</h2><p class="muted" style="margin-top:.6rem;max-width:60ch">We're photographing current jobs so this page shows real work: the site before, the work in progress and the finished result, with the town and scope for each. Until then, ask us for photos of work like yours. Text {S["phone"]} and we'll send them.</p><div class="actions"><a class="btn btn--cta" href="sms:{S["tel"]}">{ic("msg")} Text for project photos</a><a class="btn btn--line" href="{p}contact/">Request an estimate</a></div></div>'''
+        grid = f'''<div class="empty"><h2 class="h3">Field photos are on the way</h2><p class="muted" style="margin-top:.6rem;max-width:60ch">We're photographing current jobs so this page shows real work: the site before, the work in progress and the finished result, with the town and scope for each. Until then, ask us for photos of work like yours. Text {S["phone"]} and we'll send them.</p><div class="actions"><a class="btn btn--cta" href="{SMS}">{ic("msg")} Text for project photos</a><a class="btn btn--line" href="{p}contact/">Request an estimate</a></div></div>'''
     caps = "".join(f'<a class="cap" href="{p}services/{s["slug"]}/">{art.SERVICE_ART[s["art"]]()}<div><h3>{E(s["name"])}</h3><p>{E(s["card"])}</p></div></a>' for s in SERVICES)
     body = f'''{head(path, "Projects | Bluebonnet Construction Group", "Drainage, site work, concrete and commercial projects by Bluebonnet Construction Group across Greater Houston and Southeast Texas.", (crumbs_ld(items),))}
 {header(path, True, "projects")}
@@ -439,7 +446,7 @@ def planning():
  <div class="prose">
   <h2 style="margin-top:0">Before the site visit</h2>
   <ul><li>Take photos of the problem. For drainage, photos during or right after rain show the most.</li><li>Find your survey or plat if you have one. It shows property lines, easements and sometimes elevations.</li><li>Check HOA rules if you're in an HOA. Some need approval for grading, driveways or structures.</li><li>Note where gates are and how wide. Equipment access affects the method and the price.</li></ul>
-  <p>Text photos to <a href="sms:{S["tel"]}">{S["phone"]}</a>. It helps us come prepared.</p>
+  <p>Text photos to <a href="{SMS}">{S["phone"]}</a>. It helps us come prepared.</p>
   <h2>Call 811 before anyone digs</h2>
   <p>Texas law requires notice to the one-call center no later than 48 hours before excavation, not counting weekends and legal holidays, and no earlier than 14 days before. Utility owners then mark their lines. The service is free. <a href="https://www.texas811.org/homeowner">Texas811 explains how it works</a>.</p>
   <h2>Permits depend on your address</h2>
@@ -470,7 +477,7 @@ def financing():
 {header(path, True, "financing")}
 <main id="main" tabindex="-1">
 <section class="phead grid-bg--fine"><div class="wrap">{crumbs(path, items)}<h1><span class="kicker">Financing</span><span class="d-l">21 months. 0% interest.*</span></h1><p class="lead">Get the work done now and spread the cost over 21 months with 0% interest financing for qualified customers.</p>
- <div class="actions"><a class="btn btn--cta btn--lg" href="{p}contact/?financing=yes">Ask about financing {ic("arrow")}</a><a class="btn btn--line btn--lg" href="tel:{S["tel"]}">{ic("phone")} {S["phone"]}</a></div></div></section>
+ <div class="actions"><a class="btn btn--cta btn--lg" href="{p}contact/?financing=yes">Ask about financing {ic("arrow")}</a><a class="btn btn--line btn--lg" href="{S["call"]}">{ic("phone")} {S["phone"]}</a></div></div></section>
 <section class="sheet"><div class="wrap"><h2 class="h2" style="margin-bottom:clamp(28px,4vw,48px)">How it works</h2><ol class="steps-mini">{li}</ol>
 <p class="fine" style="margin-top:24px;max-width:80ch">*Financing is provided by a third-party lender and is subject to credit approval. Terms and availability may change. Ask us for current details and the lender's disclosures before you apply.</p></div></section>
 {cta_band(path)}
@@ -503,7 +510,7 @@ def playgrounds():
 {header(path, True)}
 <main id="main" tabindex="-1">
 <section class="phead grid-bg--fine"><div class="wrap narrow">{crumbs(path, items)}<img class="pg-logo" src="{p}assets/img/logo-pg-navy.png" alt="Bluebonnet PlayGuard LLC" width="161" height="153" style="margin-bottom:24px"><h1 class="d-l">Playground services</h1><p class="lead">Playground inspections, impact (HIC) testing, installation and repair are provided by our sister company, Bluebonnet PlayGuard LLC, led by a Certified Playground Safety Inspector (CPSI).</p>
-<div class="actions"><a class="btn btn--cta btn--lg" href="https://playguardpros.com">Visit Bluebonnet PlayGuard {ic("arrow")}</a><a class="btn btn--line btn--lg" href="tel:{S["tel"]}">{ic("phone")} {S["phone"]}</a></div></div></section>
+<div class="actions"><a class="btn btn--cta btn--lg" href="https://playguardpros.com">Visit Bluebonnet PlayGuard {ic("arrow")}</a><a class="btn btn--line btn--lg" href="{S["call"]}">{ic("phone")} {S["phone"]}</a></div></div></section>
 </main>
 {footer(path)}'''
     write(path, body)
@@ -528,7 +535,7 @@ def contact():
     tiles += '<label class="tile"><input type="radio" name="service" value="other" required><span>Something else<small>Not sure what it\'s called? Pick this.</small></span></label>'
     def radios(name, opts, checked=None):
         return "".join(f'<label class="tile"><input type="radio" name="{name}" value="{E(o)}"{" checked" if o == checked else ""}><span>{E(o)}</span></label>' for o in opts)
-    body = f'''{head(path, "Request an Estimate | Bluebonnet Construction Group", "Request an estimate for drainage, site work, concrete, bollards or commercial work in Greater Houston. Call or text (346) 291-7280 or send the form.", (crumbs_ld(items),))}
+    body = f'''{head(path, "Request an Estimate | Bluebonnet Construction Group", "Request an estimate for drainage, site work, concrete, bollards or commercial work in Greater Houston. Call or text " + S["phone"] + " or send the form.", (crumbs_ld(items),))}
 {header(path, False)}
 <main id="main" tabindex="-1">
 <section class="sheet sheet--tight"><div class="wrap">
@@ -559,8 +566,8 @@ def contact():
  <aside aria-label="Other ways to reach us">
   <div class="panel panel--dark"><h2 class="h3" style="margin-bottom:1rem">Rather talk?</h2>
    <div class="contact-lines">
-    <a href="tel:{S["tel"]}">{ic("phone")}<div><b>{S["phone"]}</b><span>Call. 24/7 for urgent problems.</span></div></a>
-    <a href="sms:{S["tel"]}">{ic("msg")}<div><b>Text photos</b><span>Send pictures to {S["phone"]}.</span></div></a>
+    <a href="{SMS}">{ic("msg")}<div><b>Text photos</b><span>Send pictures to {S["phone"]}.</span></div></a>
+    <a href="{S["call"]}">{ic("phone")}<div><b>{S["phone"]}</b><span>Call. 24/7 for urgent problems.</span></div></a>
     <a href="mailto:{S["email"]}">{ic("mail")}<div><b style="font-size:1rem;overflow-wrap:anywhere">{S["email"]}</b><span>Email</span></div></a>
     <div>{ic("pin")}<div><b style="font-size:1rem">{S["street"]}</b><span>{S["city"]}, {S["region"]} {S["zip"]}</span></div></div>
    </div></div>
@@ -577,7 +584,7 @@ def thank_you():
 {header(path, True)}
 <main id="main" tabindex="-1">
 <section class="phead grid-bg--fine" style="min-height:70vh"><div class="wrap narrow"><h1 class="d-l">Thanks. We got your request.</h1><p class="lead">We'll reach out within one business day. Need us sooner? Call {S["phone"]}.</p>
-<div class="actions"><a class="btn btn--cta btn--lg" href="tel:{S["tel"]}">{ic("phone")} Call {S["phone"]}</a><a class="btn btn--line btn--lg" href="{p}">Back to home</a></div></div></section>
+<div class="actions"><a class="btn btn--cta btn--lg" href="{S["call"]}">{ic("phone")} Call {S["phone"]}</a><a class="btn btn--line btn--lg" href="{p}">Back to home</a></div></div></section>
 </main>
 {footer(path)}'''
     write(path, body)
@@ -622,4 +629,7 @@ if __name__ == "__main__":
     not_found()
     if not STAGING: redirects()
     sitemap()
+    # One shared contact setting for any script on the site (same values as content.BUSINESS_CONTACT)
+    with open(os.path.join(ROOT, "assets", "js", "business-contact.js"), "w") as f:
+        f.write("/* Generated from _build/content.py BUSINESS_CONTACT. Edit there, not here. */\nwindow.businessContact = " + json.dumps(BUSINESS_CONTACT, indent=2) + ";\n")
     print(f"built {len(PAGES)} pages into {ROOT}")
