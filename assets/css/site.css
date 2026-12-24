@@ -487,7 +487,9 @@ h1 > .d-l,h1 > .d-xl{display:block}
 /* ---------- homepage banner (Dec 24, 2026) ---------- */
 .hero--banner{min-height:0;padding:0 0 clamp(36px,5vw,72px)}
 .hero--banner::before{content:none}
-.banner{display:block;background:var(--sheet)}
+.banner{display:block;position:relative;background:var(--sheet)}
+.banner::after{content:"";position:absolute;inset:auto 0 0;height:14%;background:linear-gradient(transparent,var(--sheet))}
+.hero--banner .hero__trust{padding-top:1.1rem}
 .banner img{width:100%;height:auto;aspect-ratio:2034/773;max-height:min(74svh,760px);object-fit:cover;object-position:50% 48%}
 .hero--banner .hero__copy{margin-top:clamp(20px,2.6vw,40px);align-items:start}
 .hero--banner h1 .d-xl{font-size:clamp(2.5rem,1rem + 3.6vw,4.4rem);max-width:12ch}

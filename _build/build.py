@@ -201,7 +201,7 @@ def write(path, s):
     PAGES.append(path)
 
 PAGES = []
-VER = "20261224a"
+VER = "20261224b"
 
 def trust_list(cls="hero__trust"):
     return f'<ul class="{cls}">' + "".join(f'<li>{ic(TRUST_IC[i])}{E(t[0])}</li>' for i, t in enumerate(TRUST)) + "</ul>"
