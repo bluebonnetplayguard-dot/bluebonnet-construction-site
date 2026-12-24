@@ -1,7 +1,7 @@
-<!doctype html><meta charset=utf-8><title>harness</title><body style="margin:0;background:#888;font:14px monospace"><div id=f aria-hidden=true inert style="display:flex;gap:16px;align-items:flex-start"></div><pre id=o>running</pre>
+<!doctype html><meta charset=utf-8><title>harness</title><body style="margin:0;background:#d9d4cb;font:14px monospace"><div id=f aria-hidden=true inert style="display:flex;gap:16px;align-items:flex-start"></div><pre id=o>running</pre>
 <script>
 const q=new URLSearchParams(location.search), f=document.getElementById('f'), o=document.getElementById('o');
-const mk=(p,w,h)=>new Promise(r=>{const i=document.createElement('iframe');i.width=w;i.height=h;i.style.cssText='border:0;flex:none;background:#fff';i.onload=()=>r(i);i.src=p;f.append(i)});
+const mk=(p,w,h)=>new Promise(r=>{const i=document.createElement('iframe');i.width=w;i.height=h;i.style.cssText="border:0;flex:none;background:#fff";i.onload=()=>r(i);i.src=p;f.append(i)});
 (async()=>{
  if(q.get('show')){ for(const s of q.get('show').split(';')){const [p,w,h,y]=s.split(',');const i=await mk(p,w,h);if(y)i.contentWindow.scrollTo({top:+y,behavior:'instant'});} o.textContent='shown';return}
  if(q.get('act')){const L=[];const vis=e=>!!e&&e.offsetParent!==null&&getComputedStyle(e).visibility!='hidden';const S=t=>new Promise(r=>setTimeout(r,t));
