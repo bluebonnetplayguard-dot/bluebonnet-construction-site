@@ -500,8 +500,12 @@ h1 > .d-l,h1 > .d-xl{display:block}
 .js .hdr--banner:not(.is-solid) .brand:not(:focus-visible){opacity:0}
 @media (max-width:700px){
  .banner img{aspect-ratio:1080/950;max-height:none}
+ .banner::after{content:none}
  .hero--banner .hero__copy{margin-top:18px}
 }
+/* form buttons that belong to another step stay hidden (Back, Next and Send were all showing) */
+.btn[hidden]{display:none}
+.actionbar a.cta{text-align:center}
 /* phones: Text and Call sit in the bar at the bottom, which leaves room for the menu button */
 @media (max-width:820px){.hdr__phone{display:none}}
 @media (max-width:400px){.brand__n small{letter-spacing:.1em}}
