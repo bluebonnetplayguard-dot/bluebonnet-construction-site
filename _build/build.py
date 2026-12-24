@@ -51,7 +51,7 @@ def url(path):
 ORG = {
   "@context": "https://schema.org", "@type": "GeneralContractor", "@id": S["url"] + "/#business",
   "name": S["name"], "legalName": S["legal"], "url": S["url"] + "/",
-  "logo": S["url"] + "/assets/img/logo-bcg-navy.png", "image": S["url"] + "/assets/img/og.jpg",
+  "logo": S["url"] + "/assets/img/logo-b-512.png", "image": S["url"] + "/assets/img/og.jpg",
   "telephone": S["tel"], "email": S["email"], "slogan": S["tagline"],
   "address": {"@type": "PostalAddress", "streetAddress": S["street"], "addressLocality": S["city"], "addressRegion": S["region"], "postalCode": S["zip"], "addressCountry": "US"},
   "geo": {"@type": "GeoCoordinates", "latitude": S["lat"], "longitude": S["lon"]},
@@ -82,7 +82,7 @@ def head(path, title, desc, extra_ld=(), noindex=False, pre=None):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url(path)}">{robots}
-<meta name="theme-color" content="#061532">
+<meta name="theme-color" content="#0b0b0b">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{S["name"]}"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url(path)}"><meta property="og:image" content="{S["url"]}/assets/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -99,13 +99,28 @@ def head(path, title, desc, extra_ld=(), noindex=False, pre=None):
 <a class="skip" href="#main">Skip to main content</a>
 '''
 
-def header(path, over=True, current="", pre=None):
+def LOGO(p, over):
+    """The B in the header: cream on black pages, black on cream pages."""
+    return f'<img src="{p}assets/img/logo-b-{"cream" if over else "black"}.svg" alt="" width="56" height="42">'
+
+def banner(p):
+    """Owner's banner. Phones get the same art with the logo stacked larger (see _build/banner.py)."""
+    alt = f'{S["name"]}: drainage, excavation and grading. A mini excavator digs beside a brick house.'
+    i = p + "assets/img/"
+    return f'''<picture class="banner">
+  <source media="(max-width:700px)" type="image/webp" srcset="{i}banner-phone-780.webp 780w, {i}banner-phone-1080.webp 1080w" sizes="100vw" width="1080" height="950">
+  <source media="(max-width:700px)" srcset="{i}banner-phone-780.jpg 780w, {i}banner-phone-1080.jpg 1080w" sizes="100vw" width="1080" height="950">
+  <source type="image/webp" srcset="{i}banner-1024.webp 1024w, {i}banner-1440.webp 1440w, {i}banner-2034.webp 2034w" sizes="100vw">
+  <img src="{i}banner-1440.jpg" srcset="{i}banner-1024.jpg 1024w, {i}banner-1440.jpg 1440w, {i}banner-2034.jpg 2034w" sizes="100vw" width="2034" height="773" alt="{E(alt)}" fetchpriority="high">
+ </picture>'''
+
+def header(path, over=True, current="", pre=None, banner=False):
     p = pre if pre is not None else rel(path)
     def cur(k): return ' aria-current="page"' if k == current else ""
     mega = "".join(f'<a href="{p}services/{s["slug"]}/">{E(s["name"])}<span>{E(s["card"])}</span></a>' for s in SERVICES)
     sub = "".join(f'<a href="{p}services/{s["slug"]}/">{E(s["name"])}</a>' for s in SERVICES)
-    return f'''<header class="hdr{' hdr--over' if over else ''}"><div class="wrap hdr__in">
- <a class="brand" href="{p}" aria-label="{S["name"]}, home"><img src="{p}assets/img/logo-mark-navy.png" alt="" width="44" height="44"><span class="brand__n">Bluebonnet<small>CONSTRUCTION GROUP</small></span></a>
+    return f'''<header class="hdr{' hdr--over' if over else ''}{' hdr--banner' if banner else ''}"><div class="wrap hdr__in">
+ <a class="brand" href="{p}" aria-label="{S["name"]}, home">{LOGO(p, over)}<span class="brand__n">Bluebonnet<small>CONSTRUCTION GROUP</small></span></a>
  <nav class="nav" aria-label="Main">
   <div class="nav__svc"><button type="button" aria-expanded="false" aria-controls="mega"{cur("services")}>Services {ic("chev")}</button>
    <div class="mega" id="mega" hidden>{mega}<a class="mega__all" href="{p}services/">All services<span>Compare every service on one page</span></a></div></div>
@@ -136,7 +151,7 @@ def footer(path, pre=None):
     svc = "".join(f'<li><a href="{p}services/{s["slug"]}/">{E(s["name"])}</a></li>' for s in SERVICES)
     return f'''<footer class="ftr"><div class="wrap">
 <div class="tblock">
- <div><img class="ftr-logo" src="{p}assets/img/logo-bcg-white.png" alt="{S["name"]}" width="160" height="148" loading="lazy"><p>Drainage, site work, concrete and commercial construction across Greater Houston, Southeast Texas and Southwest Louisiana. Owner-operated by {S["owner"]}.</p></div>
+ <div><img class="ftr-logo" src="{p}assets/img/logo-b-cream.svg" alt="{S["name"]}" width="160" height="120" loading="lazy"><p>Drainage, site work, concrete and commercial construction across Greater Houston, Southeast Texas and Southwest Louisiana. Owner-operated by {S["owner"]}.</p></div>
  <div><h2>Services</h2><ul>{svc}</ul></div>
  <div><h2>Company</h2><ul><li><a href="{p}projects/">Projects</a></li><li><a href="{p}service-areas/">Service areas</a></li><li><a href="{p}planning/">Plan your project</a></li><li><a href="{p}financing/">Financing</a></li><li><a href="{p}about/">About</a></li><li><a href="{p}playgrounds/">Playground services</a></li><li><a href="{p}contact/">Contact</a></li></ul></div>
  <div><h2>Contact</h2><address>
@@ -186,7 +201,7 @@ def write(path, s):
     PAGES.append(path)
 
 PAGES = []
-VER = "20261210b"
+VER = "20261224a"
 
 def trust_list(cls="hero__trust"):
     return f'<ul class="{cls}">' + "".join(f'<li>{ic(TRUST_IC[i])}{E(t[0])}</li>' for i, t in enumerate(TRUST)) + "</ul>"
@@ -214,9 +229,10 @@ def home():
     body = f'''{head(path, "Drainage, Site Work & Concrete Contractor in Tomball, TX | Bluebonnet Construction Group",
        "French drains, land clearing, house pads, concrete, bollards and commercial property work in Tomball and Greater Houston. Owner-operated, insured crews, 24/7 response. Call " + S["phone"] + ".",
        (faq_ld(FAQ),))}
-{header(path, True)}
+{header(path, True, banner=True)}
 <main id="main" tabindex="-1">
-<section class="hero grid-bg--fine" aria-labelledby="h1">
+<section class="hero hero--banner" aria-labelledby="h1">
+ {banner(p)}
  <div class="wrap hero__copy">
   <h1 id="h1"><span class="kicker">Drainage, site work and concrete in Tomball, TX</span><span class="d-xl">Built right below the surface.</span></h1>
   <div class="hero__side">
@@ -225,14 +241,13 @@ def home():
    {trust_list()}
   </div>
  </div>
- <div class="hero__art"><div class="hero__fade"></div>{art.hero()}</div>
 </section>
 
 <section class="sheet" aria-labelledby="intro-h"><div class="wrap intro">
  <div>
   <h2 id="intro-h" class="h2">You deal with the owner, from the first site walk to the final cleanup.</h2>
   <p class="lead muted" style="margin-top:1.4rem">Bluebonnet Construction Group is an owner-operated contractor based in Tomball. {S["owner"]} walks the site, writes the proposal and stays on the job until it's done, for homeowners, landowners and commercial properties.</p>
-  <div class="intro__shield"><img src="{p}assets/img/logo-mark-navy.png" alt="" width="88" height="88" loading="lazy"><b>{S["tagline"]}</b></div>
+  <div class="intro__mark"><img src="{p}assets/img/logo-b-black.svg" alt="" width="104" height="78" loading="lazy"><b>{S["tagline"]}</b></div>
  </div>
  <dl class="spec">{spec}</dl>
 </div></section>
@@ -494,7 +509,7 @@ def about():
 <section class="phead grid-bg--fine"><div class="wrap">{crumbs(path, items)}<h1><span class="kicker">About</span><span class="d-l">Safety. Quality. Trust.</span></h1><p class="lead">Bluebonnet Construction Group is an owner-operated construction company based in Tomball, Texas, serving Greater Houston, Southeast Texas and Southwest Louisiana.</p></div></section>
 <section class="sheet"><div class="wrap cols2">
  <div class="prose"><h2 style="margin-top:0">One owner on every job</h2><p>Founded and led by {S["owner"]}, Bluebonnet takes on drainage and civil work, site work and excavation, concrete, bollard installation, commercial property maintenance, remodels and rollouts, and holiday lighting.</p><p>From the first site visit to the final cleanup, Brennan stays hands-on with every project and holds the work to the standard he'd expect on his own property.</p>
- <h2>What the shield stands for</h2><p><b>Safety</b> means insured crews and a site that's controlled while we work. <b>Quality</b> means doing the part underground right, because that's the part nobody sees later. <b>Trust</b> means written proposals with clear terms and a job site we leave clean.</p></div>
+ <h2>What we stand for</h2><p><b>Safety</b> means insured crews and a site that's controlled while we work. <b>Quality</b> means doing the part underground right, because that's the part nobody sees later. <b>Trust</b> means written proposals with clear terms and a job site we leave clean.</p></div>
  <div><dl class="spec">{"".join(f'<div><dt>{E(t[0].rstrip("*"))}</dt><dd>{E(t[1])}</dd></div>' for t in TRUST)}<div><dt>Based in</dt><dd>{S["street"]}, {S["city"]}, {S["region"]} {S["zip"]}</dd></div></dl>
  <div class="panel mt-l"><img class="pg-logo" src="{p}assets/img/logo-pg-navy.png" alt="Bluebonnet PlayGuard LLC" width="161" height="153" loading="lazy"><h2 class="h3" style="margin:1rem 0 .6rem">Playground services</h2><p class="muted">Our sister company, <a href="https://playguardpros.com">Bluebonnet PlayGuard LLC</a>, provides playground safety inspections led by a Certified Playground Safety Inspector (CPSI), impact testing, and playground installation and repair.</p></div></div>
 </div></section>

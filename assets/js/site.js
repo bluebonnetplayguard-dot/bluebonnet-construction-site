@@ -12,7 +12,12 @@
   /* Header: transparent over dark heroes, solid after scrolling */
   var hdr = $(".hdr");
   if (hdr && hdr.classList.contains("hdr--over")) {
-    var onScroll = function () { hdr.classList.toggle("is-solid", window.scrollY > 40); };
+    var hero = hdr.classList.contains("hdr--banner") && $(".banner");
+    var onScroll = function () {
+      /* on the homepage, wait until the banner's own logo has scrolled under the header */
+      var at = hero ? Math.max(40, hero.offsetHeight * 0.55 - hdr.offsetHeight) : 40;
+      hdr.classList.toggle("is-solid", window.scrollY > at || (drawer && !drawer.hidden));
+    };
     onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
   }
 
