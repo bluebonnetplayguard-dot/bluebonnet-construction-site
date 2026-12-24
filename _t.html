@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><title>harness</title><body style="margin:0;background:#888;font:14px monospace"><div id=f style="display:flex;gap:16px;align-items:flex-start"></div><pre id=o>running</pre>
+<script>
+const q=new URLSearchParams(location.search), f=document.getElementById('f'), o=document.getElementById('o');
+const mk=(p,w,h)=>new Promise(r=>{const i=document.createElement('iframe');i.width=w;i.height=h;i.style.cssText='border:0;flex:none;background:#fff';i.onload=()=>r(i);i.src=p;f.append(i)});
+(async()=>{
+ if(q.get('show')){ for(const s of q.get('show').split(';')){const [p,w,h,y]=s.split(',');const i=await mk(p,w,h);if(y)i.contentWindow.scrollTo({top:+y,behavior:'instant'});} o.textContent='shown';return}
+ const P=q.get('pages').split(','),W=q.get('w').split(',').map(Number);let out=[],n=0;
+ f.style.cssText='position:absolute;left:0;top:300px;opacity:.01;display:block';
+ await Promise.all(P.flatMap(p=>W.map(async w=>{const i=await mk(p,w,800);await new Promise(r=>setTimeout(r,400));const d=i.contentDocument,W0=d.documentElement.clientWidth;n++;
+  if(!d.querySelector('h1')){out.push(p+' no page');return}
+  if(d.documentElement.scrollWidth>W0){const b=[...d.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>W0+1&&!e.closest('svg,.xp__tabs,.hp')}).slice(0,4).map(e=>e.tagName+'.'+(e.getAttribute('class')||'')+'@'+Math.round(e.getBoundingClientRect().right));out.push(p+' '+w+': page '+d.documentElement.scrollWidth+' '+b)}
+  const m=d.querySelector('.menu-btn').getBoundingClientRect();if(m.width&&m.right>W0)out.push(p+' '+w+' menu cut '+m.right);
+  const im=[...d.images].filter(x=>x.loading!='lazy'&&!x.naturalWidth);if(im.length)out.push(p+' '+w+' broken img '+im.map(x=>x.src));
+  i.remove()})));
+ o.textContent='DONE '+n+' views\n'+(out.join('\n')||'no problems')})();
+</script>
