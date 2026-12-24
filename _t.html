@@ -1,9 +1,18 @@
-<!doctype html><meta charset=utf-8><title>harness</title><body style="margin:0;background:#888;font:14px monospace"><div id=f style="display:flex;gap:16px;align-items:flex-start"></div><pre id=o>running</pre>
+<!doctype html><meta charset=utf-8><title>harness</title><body style="margin:0;background:#888;font:14px monospace"><div id=f aria-hidden=true inert style="display:flex;gap:16px;align-items:flex-start"></div><pre id=o>running</pre>
 <script>
 const q=new URLSearchParams(location.search), f=document.getElementById('f'), o=document.getElementById('o');
 const mk=(p,w,h)=>new Promise(r=>{const i=document.createElement('iframe');i.width=w;i.height=h;i.style.cssText='border:0;flex:none;background:#fff';i.onload=()=>r(i);i.src=p;f.append(i)});
 (async()=>{
  if(q.get('show')){ for(const s of q.get('show').split(';')){const [p,w,h,y]=s.split(',');const i=await mk(p,w,h);if(y)i.contentWindow.scrollTo({top:+y,behavior:'instant'});} o.textContent='shown';return}
+ if(q.get('act')){const L=[];const vis=e=>!!e&&e.offsetParent!==null&&getComputedStyle(e).visibility!='hidden';const S=t=>new Promise(r=>setTimeout(r,t));
+  for(const w of [390,1280]){const i=await mk('index.html',w,860),W=i.contentWindow,d=i.contentDocument;await S(500);const b=d.querySelector('.brand'),h=d.querySelector('.hdr');
+   L.push(w+' banner file '+d.querySelector('.banner img').currentSrc.split('/').pop()+' h='+Math.round(d.querySelector('.banner img').getBoundingClientRect().height));
+   L.push(w+' top: header logo opacity '+getComputedStyle(b).opacity);W.scrollTo({top:900,behavior:'instant'});await S(600);L.push(w+' scrolled: header logo opacity '+getComputedStyle(b).opacity+' solid '+h.classList.contains('is-solid'));
+   W.scrollTo({top:0,behavior:'instant'});await S(500);const m=d.querySelector('.menu-btn');if(vis(m)){m.click();await S(200);L.push(w+' menu opens '+!d.querySelector('#drawer').hidden+' links '+d.querySelectorAll('#drawer a').length);m.click();L.push(w+' menu closes '+d.querySelector('#drawer').hidden)}else{const s=d.querySelector('.nav__svc button');s.click();L.push(w+' services menu opens '+!d.querySelector('#mega').hidden)}
+   const tb=d.querySelectorAll('[role=tab]')[2];tb.click();L.push(w+' concrete tab '+!d.getElementById(tb.getAttribute('aria-controls')).hidden);i.remove()}
+  const i=await mk('contact/index.html?service=concrete',390,860),d=i.contentDocument;await S(400);const B=()=>['back','next','send'].filter(k=>vis(d.querySelector('[data-'+k+']'))).join('+');
+  L.push('form step1 buttons '+B()+' preselected '+(d.querySelector('input[name=service]:checked')||{}).value);d.querySelector('[data-next]').click();await S(300);L.push('form step2 buttons '+B());d.querySelector('[data-next]').click();await S(300);L.push('form step3 buttons '+B()+' overflow '+(d.documentElement.scrollWidth>d.documentElement.clientWidth));d.querySelector('[data-send]').click();await S(300);L.push('empty send shows errors '+[...d.querySelectorAll('.err')].filter(vis).length);
+  o.textContent='ACT DONE\n'+L.join('\n');return}
  const P=q.get('pages').split(','),W=q.get('w').split(',').map(Number);let out=[],n=0;
  f.style.cssText='position:absolute;left:0;top:300px;opacity:.01;display:block';
  await Promise.all(P.flatMap(p=>W.map(async w=>{const i=await mk(p,w,800);await new Promise(r=>setTimeout(r,400));const d=i.contentDocument,W0=d.documentElement.clientWidth;n++;
