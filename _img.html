@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>tile</title><style>body{margin:0;background:#0b0b0b;overflow:hidden}img{position:absolute;display:block}</style><body><script>
+/* #x,y,w|url  shows an image at width w, shifted by x,y (tile capture) */
+const go=()=>{const h=decodeURIComponent(location.hash.slice(1)),i=h.indexOf('|'),[x,y,w]=h.slice(0,i).split(',').map(Number);let m=document.querySelector('img');if(!m){m=new Image();document.body.append(m);m.onload=()=>document.title='ready '+m.naturalWidth+'x'+m.naturalHeight;m.referrerPolicy='no-referrer'}const u=h.slice(i+1);if(m.dataset.u!==u){m.dataset.u=u;m.src=u}m.style.cssText=`left:${-x}px;top:${-y}px;width:${w}px`};addEventListener('hashchange',go);go()
+</script>
